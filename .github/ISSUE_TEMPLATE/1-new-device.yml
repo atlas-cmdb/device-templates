@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for helping! **Only Manufacturer and Model are required**; every extra field you fill in saves a maintainer a trip to the datasheet.
-        Search the [catalog](https://atlas-cmdb.github.io/device-templates/) first to avoid duplicates. Prefer working in git? See [CONTRIBUTING.md](https://github.com/atlas-cmdb/device-templates/blob/main/CONTRIBUTING.md) and open a pull request directly.
+        Search the [catalog](https://registry.atlas-cmdb.com/device-templates/) first to avoid duplicates. Prefer working in git? See [CONTRIBUTING.md](https://github.com/atlas-cmdb/device-templates/blob/main/CONTRIBUTING.md) and open a pull request directly.
   - type: input
     id: manufacturer
     attributes:

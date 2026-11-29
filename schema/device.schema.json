@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atlas-cmdb.github.io/device-templates/schema/device.schema.json",
+  "$id": "https://registry.atlas-cmdb.com/device-templates/schema/device.schema.json",
   "title": "Device template",
   "description": "One hardware model (server, switch, PDU, UPS, ...). Lives at devices/<manufacturer>/<slug>/device.yaml next to its images.",
   "type": "object",

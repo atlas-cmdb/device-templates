@@ -28,7 +28,7 @@ for (const f of readdirSync(join(ROOT, 'schema')).filter((f) => f.endsWith('.sch
 const validators = Object.fromEntries(
 	Object.entries({ ...KINDS, manufacturer: { schema: 'manufacturer.schema.json' } }).map(([k, v]) => [
 		k,
-		ajv.getSchema(`https://atlas-cmdb.github.io/device-templates/schema/${v.schema}`)
+		ajv.getSchema(`https://registry.atlas-cmdb.com/device-templates/schema/${v.schema}`)
 	])
 );
 

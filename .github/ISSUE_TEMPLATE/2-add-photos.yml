@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Find the device in the [catalog](https://atlas-cmdb.github.io/device-templates/) and copy its **id** (looks like `dell/poweredge-r650`).
+        Find the device in the [catalog](https://registry.atlas-cmdb.com/device-templates/) and copy its **id** (looks like `dell/poweredge-r650`).
         Please follow the [photo guidelines](https://github.com/atlas-cmdb/device-templates/blob/main/docs/photography.md): straight-on, cropped to the faceplate without rack ears, sharp, no strong reflections. Phone photos are fine; we convert and resize them.
   - type: input
     id: device_id

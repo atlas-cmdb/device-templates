@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atlas-cmdb.github.io/device-templates/schema/manufacturer.schema.json",
+  "$id": "https://registry.atlas-cmdb.com/device-templates/schema/manufacturer.schema.json",
   "title": "Manufacturer",
   "description": "manufacturers/<slug>.yaml. The slug is the folder name used under devices/, modules/ and racks/.",
   "type": "object",

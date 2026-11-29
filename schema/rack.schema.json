@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atlas-cmdb.github.io/device-templates/schema/rack.schema.json",
+  "$id": "https://registry.atlas-cmdb.com/device-templates/schema/rack.schema.json",
   "title": "Rack / cabinet template",
   "description": "racks/<manufacturer>/<slug>/rack.yaml",
   "type": "object",

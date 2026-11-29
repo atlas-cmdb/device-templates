@@ -22,4 +22,4 @@ body:
     id: version
     attributes:
       label: Commit / dataset version
-      description: "`commit` from https://atlas-cmdb.github.io/device-templates/version.json, or your git SHA."
+      description: "`commit` from https://registry.atlas-cmdb.com/device-templates/version.json, or your git SHA."

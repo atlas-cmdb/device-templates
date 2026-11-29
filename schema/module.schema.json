@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atlas-cmdb.github.io/device-templates/schema/module.schema.json",
+  "$id": "https://registry.atlas-cmdb.com/device-templates/schema/module.schema.json",
   "title": "Module template",
   "description": "A field-replaceable part installed in a device's module bay: PSU, NIC, line card, fan tray, transceiver. modules/<manufacturer>/<slug>/module.yaml",
   "type": "object",

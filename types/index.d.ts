@@ -1,4 +1,4 @@
-// Types for the published dataset (https://atlas-cmdb.github.io/device-templates/).
+// Types for the published dataset (https://registry.atlas-cmdb.com/device-templates/).
 // Copy into a consumer or reference via the raw GitHub URL. Mirrors schema/*.schema.json.
 
 export type Category =

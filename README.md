@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://atlas-cmdb.github.io/device-templates/">
+  <a href="https://registry.atlas-cmdb.com/device-templates/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/assets/atlas-mark-dark.svg">
       <img src=".github/assets/atlas-mark-light.svg" alt="Atlas" width="64">
@@ -11,15 +11,15 @@
 
 <p align="center">
   Open hardware templates and faceplate photos for <a href="https://github.com/atlas-cmdb">Atlas CMDB</a><br>
-  <a href="https://atlas-cmdb.github.io/device-templates/"><b>Browse the catalog</b></a> ·
+  <a href="https://registry.atlas-cmdb.com/device-templates/"><b>Browse the catalog</b></a> ·
   <a href="docs/consuming.md">Use the data</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/atlas-cmdb/device-templates/actions/workflows/publish.yml"><img src="https://github.com/atlas-cmdb/device-templates/actions/workflows/publish.yml/badge.svg" alt="Publish catalog"></a>
+  <a href="https://github.com/atlas-cmdb/device-templates/actions/workflows/publish.yml"><img src="https://github.com/atlas-cmdb/device-templates/actions/workflows/publish.yml/badge.svg" alt="Build catalog"></a>
   <a href="https://github.com/atlas-cmdb/device-templates/commits/main"><img src="https://img.shields.io/github/last-commit/atlas-cmdb/device-templates?label=last%20updated" alt="Last updated"></a>
-  <a href="https://atlas-cmdb.github.io/device-templates/"><img src="https://img.shields.io/badge/catalog-atlas--cmdb.github.io-4DB6AC" alt="Catalog"></a>
+  <a href="https://registry.atlas-cmdb.com/device-templates/"><img src="https://img.shields.io/badge/catalog-registry.atlas--cmdb.com-4DB6AC" alt="Catalog"></a>
 </p>
 
 An open library of data center hardware for DCIM tools: **servers, switches, routers, firewalls, storage, PDUs, UPSes, KVMs, patch panels, racks and modules**, with physical dimensions, power, ports and **front/rear faceplate images**. It is the central template repository for the [Atlas CMDB](https://github.com/atlas-cmdb) rack elevations and 3D/VR data center view, and is free for any other tool to use.
@@ -33,20 +33,20 @@ An open library of data center hardware for DCIM tools: **servers, switches, rou
 
 ## Use the data
 
-Everything is published as static files on GitHub Pages (CORS enabled), rebuilt on every merge:
+Everything is published as static files on GitHub Pages (CORS enabled) by the [registry](https://github.com/atlas-cmdb/registry), within an hour of a merge that builds:
 
 | URL | What |
 |---|---|
-| [`/manifest.json`](https://atlas-cmdb.github.io/device-templates/manifest.json) | **Search index** of every template in one request (~370 KB gzipped): id, model, category, U height, power, port counts, image paths, `rev` for caching. |
+| [`/manifest.json`](https://registry.atlas-cmdb.com/device-templates/manifest.json) | **Search index** of every template in one request (~370 KB gzipped): id, model, category, U height, power, port counts, image paths, `rev` for caching. |
 | `/devices/<manufacturer>/<slug>/device.json` | Full template as JSON, with absolute `image_urls`. Same layout for `/modules/…/module.json` and `/racks/…/rack.json`. |
 | `/devices/<manufacturer>/<slug>/front.webp`, `rear.webp` | Faceplate images, cropped to the device face (no rack ears). |
-| [`/version.json`](https://atlas-cmdb.github.io/device-templates/version.json) | Commit and stats, cheap to poll for updates. |
+| [`/version.json`](https://registry.atlas-cmdb.com/device-templates/version.json) | Commit and stats, cheap to poll for updates. |
 | `/schema/*.schema.json` | JSON Schemas. TypeScript types are in [`types/index.d.ts`](types/index.d.ts). |
 
 Tagged releases attach the whole dataset as a `.tar.gz` for air-gapped installs. See [docs/consuming.md](docs/consuming.md) for search, caching and the Atlas integration.
 
 ```ts
-const base = 'https://atlas-cmdb.github.io/device-templates/';
+const base = 'https://registry.atlas-cmdb.com/device-templates/';
 const manifest = await fetch(base + 'manifest.json').then((r) => r.json());
 const hits = manifest.devices.filter((d) => d.search.includes('r650'));
 const r650 = await fetch(base + hits[0].path).then((r) => r.json());
@@ -106,7 +106,7 @@ Field reference: [docs/schema.md](docs/schema.md). Photo guidelines: [docs/photo
 
 ## Where the data comes from
 
-- **[NetBox devicetype-library](https://github.com/netbox-community/devicetype-library)** (CC0-1.0): the bulk of the templates and images, imported weekly by [`sync-netbox.yml`](.github/workflows/sync-netbox.yml). NetBox has no "what kind of device is this" field, so categories are inferred and marked `source.inferred: [category]` until someone checks them ([catalog filter "needs review"](https://atlas-cmdb.github.io/device-templates/)). The sync only updates the fields NetBox owns (`source.upstream_fields`): anything added here (`verified`, typical power, photos, hotspots) is kept, and a template whose NetBox fields someone corrected is left alone.
+- **[NetBox devicetype-library](https://github.com/netbox-community/devicetype-library)** (CC0-1.0): the bulk of the templates and images, imported weekly by [`sync-netbox.yml`](.github/workflows/sync-netbox.yml). NetBox has no "what kind of device is this" field, so categories are inferred and marked `source.inferred: [category]` until someone checks them ([catalog filter "needs review"](https://registry.atlas-cmdb.com/device-templates/)). The sync only updates the fields NetBox owns (`source.upstream_fields`): anything added here (`verified`, typical power, photos, hotspots) is kept, and a template whose NetBox fields someone corrected is left alone.
 - **openDCIM installations**: the shared openDCIM template repository is offline, but every openDCIM install has its own template library. `npm run import:opendcim` reads one through the REST API or from template exports. New models are added, and existing ones are only *enriched* (typical wattage, photos, blade-slot hotspots), never overwritten. Run it on your openDCIM and send a PR. See [docs/opendcim.md](docs/opendcim.md).
 - **The community**: you. Templates you add carry `source.origin: community`.
 

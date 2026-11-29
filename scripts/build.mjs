@@ -8,7 +8,7 @@
 //   dist/manufacturers.json, dist/schema/*     manufacturer list and JSON schemas
 //   dist/index.html                            small browser for humans
 //
-//   npm run build -- [--out dist] [--base-url https://atlas-cmdb.github.io/device-templates/] [--no-assets]
+//   npm run build -- [--out dist] [--base-url https://registry.atlas-cmdb.com/device-templates/] [--no-assets]
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ import { IMAGE_SIDES, KINDS, ROOT, hashFile, hashOf, listManufacturers, listTemp
 const { values: opts } = parseArgs({
 	options: {
 		out: { type: 'string', default: 'dist' },
-		'base-url': { type: 'string', default: process.env.BASE_URL ?? 'https://atlas-cmdb.github.io/device-templates/' },
+		'base-url': { type: 'string', default: process.env.BASE_URL ?? 'https://registry.atlas-cmdb.com/device-templates/' },
 		'no-assets': { type: 'boolean', default: false }
 	}
 });

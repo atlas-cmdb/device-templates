@@ -1,6 +1,6 @@
 # Consuming the dataset
 
-All data is static JSON plus images under `https://atlas-cmdb.github.io/device-templates/` (GitHub Pages, `Access-Control-Allow-Origin: *`). Types: [`types/index.d.ts`](../types/index.d.ts). Schemas: [`schema/`](../schema).
+All data is static JSON plus images under `https://registry.atlas-cmdb.com/device-templates/` (GitHub Pages, `Access-Control-Allow-Origin: *`). Types: [`types/index.d.ts`](../types/index.d.ts). Schemas: [`schema/`](../schema).
 
 ## Files
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://atlas-cmdb.github.io/device-templates/schema/manifest.schema.json",
+  "$id": "https://registry.atlas-cmdb.com/device-templates/schema/manifest.schema.json",
   "title": "Template manifest",
   "description": "Generated search index (dist/manifest.json). Every path is relative to base_url. Fetch a row's `path` for the full template.",
   "type": "object",
