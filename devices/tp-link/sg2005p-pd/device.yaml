@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: tp-link
+model: SG2005P-PD
+slug: sg2005p-pd
+category: network_switch
+form_factor: other
+u_height: 0
+full_depth: false
+weight_kg: 0.37
+airflow: passive
+interfaces:
+  - name: "1"
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: "2"
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: "3"
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: "4"
+    type: 1000base-t
+    poe_mode: pse
+    poe_type: type2-ieee802.3at
+  - name: "5"
+    type: 1000base-t
+    poe_mode: pd
+    poe_type: type4-ieee802.3bt
+links:
+  datasheet: https://static.tp-link.com/upload/product-overview/2026/202603/20260331/SG2005P-PD%28UN%292.0%20datasheet.pdf
+comments: |-
+  (pp. 3-4).
+  Total PoE budget: 64 W.
+  Hardware V2.0. Port 5 receives IEEE 802.3bt Type 4 PoE; ports 1-4 supply PoE+. The 64 W output budget requires Type 4 input; lower input classes reduce it.
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/TP-Link/SG2005P-PD.yaml
+  upstream_commit: 7ecc3f75c7d9350b2c4ac654a440c9d13f38febb
+  imported_at: 2026-11-30
+  upstream_fields:
+    - airflow
+    - comments
+    - full_depth
+    - interfaces
+    - links.datasheet
+    - manufacturer
+    - model
+    - slug
+    - u_height
+    - weight_kg
+  import_hash: c89d903bac009046

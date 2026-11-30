@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: eaton
+model: Tripp-Lite RS-0615-R
+slug: tripp-lite-rs-0615-r
+category: pdu
+form_factor: rack
+u_height: 1
+full_depth: false
+weight_kg: 2.041
+airflow: passive
+power:
+  outlet_count: 6
+power_ports:
+  - name: Primary
+    type: nema-5-15p
+power_outlets:
+  - name: Rear 1
+    type: nema-5-15r
+  - name: Rear 2
+    type: nema-5-15r
+  - name: Rear 3
+    type: nema-5-15r
+  - name: Rear 4
+    type: nema-5-15r
+  - name: Rear 5
+    type: nema-5-15r
+  - name: Rear 6
+    type: nema-5-15r
+images:
+  front: front.webp
+  rear: rear.webp
+  credit: NetBox devicetype-library contributors
+links:
+  other:
+    - label: Tripp Lite RS-0615-R
+      url: https://www.eaton.com/us/en-us/skuPage.RS-0615-R.html
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Eaton/Tripp-Lite-RS-0615-R.yaml
+  upstream_commit: 7ecc3f75c7d9350b2c4ac654a440c9d13f38febb
+  imported_at: 2026-11-30
+  inferred:
+    - category
+  upstream_fields:
+    - airflow
+    - full_depth
+    - images.credit
+    - images.front
+    - images.rear
+    - links.other
+    - manufacturer
+    - model
+    - power.outlet_count
+    - power_outlets
+    - power_ports
+    - slug
+    - u_height
+    - weight_kg
+  import_hash: 04efec0774234a9b
