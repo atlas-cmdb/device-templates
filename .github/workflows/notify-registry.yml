@@ -5,8 +5,10 @@ name: Notify registry
 # load), so a successful Build on main starts that sync straight away; the sync publishes the
 # library when this build is newer than the one served. The hourly schedule stays as a fallback.
 #
-# Needs REGISTRY_DISPATCH_TOKEN: a fine-grained token with Actions: read and write on
-# atlas-cmdb/registry only. Without it this workflow warns and the schedule picks the build up.
+# Needs the "Atlas registry sync" GitHub App (Actions: read and write, installed on
+# atlas-cmdb/registry only): its Client ID in the REGISTRY_APP_CLIENT_ID variable and a private
+# key in the REGISTRY_APP_PRIVATE_KEY secret. Each run gets a short-lived token from it. Without
+# them this workflow warns and the hourly schedule picks the build up.
 on:
   workflow_run:
     workflows: [Build]
@@ -20,12 +22,22 @@ jobs:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      - name: Token for the registry
+        id: token
+        if: vars.REGISTRY_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.REGISTRY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REGISTRY_APP_PRIVATE_KEY }}
+          owner: atlas-cmdb
+          repositories: registry
+          permission-actions: write
       - name: Start the registry sync
         env:
-          GH_TOKEN: ${{ secrets.REGISTRY_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ steps.token.outputs.token }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::REGISTRY_DISPATCH_TOKEN is not set: the registry picks up ${{ github.event.workflow_run.head_sha }} on its next scheduled sync."
+            echo "::warning::The registry app is not set up (REGISTRY_APP_CLIENT_ID, REGISTRY_APP_PRIVATE_KEY): the registry picks up ${{ github.event.workflow_run.head_sha }} on its next scheduled sync."
             exit 0
           fi
           gh workflow run sync.yml -R atlas-cmdb/registry
