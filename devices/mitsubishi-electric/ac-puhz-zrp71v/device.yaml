@@ -5,8 +5,7 @@ slug: ac-puhz-zrp71v
 category: cooling_unit
 form_factor: other
 family: PUHZ-ZRP outdoor condensing units
-description: Single-phase R410A outdoor condensing unit with a single fan. The CONTEG documentation lists this smaller
-  unit for CoolTeg Plus DXSmall.
+description: Single-phase R410A outdoor condensing unit with a single fan. The CONTEG documentation lists this smaller unit for CoolTeg Plus DXSmall.
 part_numbers:
   - AC-PUHZ-ZRP71V
 aliases:
@@ -30,7 +29,7 @@ thermal:
   operating_temp_max_c: 46
 images:
   gallery:
-    - file: gallery-product.webp
+    - file: gallery-1.webp
       caption: PUHZ-ZRP71VHA single-fan product view
   credit: Mitsubishi Climate, PUHZ-ZRP71VHA product listing
   license: LicenseRef-MitsubishiClimate-Copyright

@@ -5,8 +5,7 @@ slug: coolout-25
 category: cooling_unit
 form_factor: other
 family: CoolOut
-description: Three-phase outdoor condensing unit for CONTEG direct-expansion indoor units. The ordering suffix
-  identifies the installed options.
+description: Three-phase outdoor condensing unit for CONTEG direct-expansion indoor units. The ordering suffix identifies the installed options.
 aliases:
   - AC-ODX-25
   - AC-ODX-25-Xxxxxxx
@@ -30,9 +29,9 @@ thermal:
   noise_dba: 50
 images:
   gallery:
-    - file: gallery-product.webp
+    - file: gallery-1.webp
       caption: CoolOut 25 front three-quarter view
-    - file: gallery-rear.webp
+    - file: gallery-2.webp
       caption: CoolOut 25 rear three-quarter view
   credit: CONTEG, CoolOut 25 product images
   license: LicenseRef-CONTEG-Copyright

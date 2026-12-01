@@ -29,7 +29,7 @@ thermal:
   operating_temp_max_c: 46
 images:
   gallery:
-    - file: gallery-product.webp
+    - file: gallery-1.webp
       caption: Representative Mitsubishi Electric twin-fan PUHZ-ZRP cabinet from the CONTEG datasheet
   credit: CONTEG, CoolTeg Plus DX Mitsubishi condensing-unit datasheet
   license: LicenseRef-CONTEG-Copyright

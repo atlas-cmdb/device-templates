@@ -5,8 +5,7 @@ slug: coolteg-plus-dx30-45u-1200
 category: cooling_unit
 form_factor: other
 family: CoolTeg Plus DX
-description: 45U-height in-row direct-expansion indoor cabinet with a 1200 mm depth. Requires a matched outdoor
-  condensing unit. The cabinet occupies floor space beside the racks.
+description: 45U-height in-row direct-expansion indoor cabinet with a 1200 mm depth. Requires a matched outdoor condensing unit. The cabinet occupies floor space beside the racks.
 aliases:
   - AC-TDX
 u_height: 0
@@ -36,7 +35,7 @@ cooling:
       net_kw: 25.1
 images:
   gallery:
-    - file: gallery-product.webp
+    - file: gallery-1.webp
       caption: CoolTeg Plus DX30 manufacturer product view, shared across cabinet sizes
   credit: CONTEG, CoolTeg Plus DX30 datasheet
   license: LicenseRef-CONTEG-Copyright
