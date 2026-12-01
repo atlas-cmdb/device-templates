@@ -25,6 +25,9 @@ jobs:
       - run: npm ci
       - name: Validate templates, images and references
         run: npm run validate -- --max-warnings 100
+      - name: Check overrides are stamped
+        # An override that is still in upstream_fields/import_hash would stop the NetBox sync for that file.
+        run: npm run restamp -- --check
       - name: Check images are optimised
         run: |
           npm run images

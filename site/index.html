@@ -168,6 +168,9 @@
 	.face::before, .face::after { content: ''; position: absolute; top: 0; bottom: 0; width: 12px; background: repeating-linear-gradient(#24272b 0 5px, #15171a 5px 7px); }
 	.face::before { left: 0; } .face::after { right: 0; }
 	.face img { max-width: 100%; max-height: 68px; display: block; border-radius: 2px; }
+	.face.equipment-photo { height: 156px; padding: 8px; background: #fff; }
+	.face.equipment-photo::before, .face.equipment-photo::after { display: none; }
+	.face.equipment-photo img { max-height: 140px; object-fit: contain; }
 	.face .ph { display: flex; align-items: center; gap: 0.45rem; color: #8a8d91; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
 	.face .ph .mark { --size: 14px; color: #5f6368; }
 	.card-body { padding: 0.75rem 0.9rem 0.85rem; display: flex; flex-direction: column; gap: 0.15rem; flex: 1; }
@@ -214,6 +217,7 @@
 	.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; margin-bottom: 1.2rem; }
 	.photos figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-background-tertiary); border: 1px solid var(--color-border-primary); }
 	.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+	.photos.equipment-photos img { height: 260px; aspect-ratio: auto; object-fit: contain; background: #fff; }
 	.photos figcaption { padding: 0.35rem 0.6rem; font-size: 0.75rem; color: var(--color-text-secondary); }
 	.media { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: -0.4rem 0 1.1rem; align-items: center; }
 	.media .button { height: 2rem; font-size: 0.8rem; padding: 0 0.85rem; border-color: color-mix(in srgb, var(--color-info) 45%, var(--color-border-primary)); }
@@ -325,7 +329,7 @@
 <script type="module">
 const REPO = 'https://github.com/atlas-cmdb/device-templates';
 const PAGE = 120;
-const QUICK = ['server', 'network_switch', 'router', 'firewall', 'storage_array', 'pdu', 'ups', 'patch_panel', 'console_server', 'blade_chassis'];
+const QUICK = ['server', 'network_switch', 'router', 'firewall', 'storage_array', 'pdu', 'ups', 'cooling_unit', 'patch_panel', 'console_server', 'blade_chassis'];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const mark = (size = 14) => `<svg class="mark" style="--size:${size}px" aria-hidden="true"><use href="#atlas-mark"/></svg>`;
@@ -407,14 +411,14 @@ function update() {
 	results = manifest[kind].filter((d) => {
 		if (cat && d.category !== cat) return false;
 		if (mfr && d.manufacturer !== mfr) return false;
-		if ($('img').checked && !d.images) return false;
+		if ($('img').checked && !d.images && !d.thumbnail) return false;
 		if (devices && $('review').checked && !d.inferred) return false;
 		if (!terms.length) return true;
 		const hay = `${d.search} ${aliasHaystack(d.manufacturer)}`;
 		return terms.every((t) => hay.includes(t));
 	});
 	// Photographed and verified templates first: they make the best rack views.
-	results.sort((a, b) => (!!b.images - !!a.images) || (!!b.verified - !!a.verified) || a.model.localeCompare(b.model));
+	results.sort((a, b) => (!!(b.images || b.thumbnail) - !!(a.images || a.thumbnail)) || (!!b.verified - !!a.verified) || a.model.localeCompare(b.model));
 	shown = 0;
 	$('grid').innerHTML = results.length ? '' : `<div class="empty">${mark(42)}<h2>Nothing found</h2><p>Is it missing from the library? Tell us and the community adds it.</p><a class="button primary" href="${REPO}/issues/new?template=1-new-device.yml">Request this device</a></div>`;
 	render();
@@ -423,13 +427,16 @@ function update() {
 	history.replaceState(null, '', url);
 }
 
+// Cooling units and racks have upright product photos, not wide faceplates.
+const upright = (d, path = d.path) => d.category === 'cooling_unit' || path?.startsWith('racks/');
+
 function card(d) {
 	const m = mfrNames.get(d.manufacturer)?.name ?? d.manufacturer;
-	const img = d.images?.front ?? d.images?.rear;
+	const img = d.images?.front ?? d.images?.rear ?? d.thumbnail;
 	const badges = [];
 	if (d.category) badges.push(`<span class="badge primary">${esc(manifest.categories[d.category]?.label ?? d.category)}</span>`);
 	if (d.kind) badges.push(`<span class="badge primary">${esc(d.kind.replace(/_/g, ' '))}</span>`);
-	if (d.u_height !== undefined) badges.push(`<span class="badge info">${d.u_height > 0 ? `${d.u_height}U` : esc(d.form_factor)}</span>`);
+	if (d.category !== 'cooling_unit' && d.u_height !== undefined) badges.push(`<span class="badge info">${d.u_height > 0 ? `${d.u_height}U` : esc(d.form_factor)}</span>`);
 	if (d.power_w) badges.push(`<span class="badge">${d.power_w} W</span>`);
 	if (d.outlets) badges.push(`<span class="badge">${d.outlets} outlets</span>`);
 	if (d.model_3d || d.media?.some((k) => k === '3d-viewer' || k === '360-view')) badges.push('<span class="badge info">3D</span>');
@@ -437,7 +444,7 @@ function card(d) {
 	if (d.verified) badges.push('<span class="badge success">verified</span>');
 	if (d.inferred) badges.push('<span class="badge warning" title="Category guessed by the importer">review</span>');
 	return `<button class="card" type="button" data-path="${esc(d.path)}">
-		<div class="face">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(`${m} ${d.model} front`)}">` : `<span class="ph">${mark(14)} No photo yet</span>`}</div>
+		<div class="face${upright(d) ? ' equipment-photo' : ''}">${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(`${m} ${d.model}`)}">` : `<span class="ph">${mark(14)} No photo yet</span>`}</div>
 		<div class="card-body"><span class="card-mfr">${esc(m)}</span><span class="card-model">${esc(d.model)}</span><span class="badges">${badges.join('')}</span></div>
 	</button>`;
 }
@@ -484,15 +491,27 @@ async function open(path) {
 		${faces ? `<div class="faces">${faces}</div>` : ''}
 		${(faces || photos) && (d.images?.credit || d.images?.license) ? `<p class="credit">Images: ${esc(d.images.credit ?? '')}${d.images.license ? ` · <strong>${d.images.license === 'CC0-1.0' ? 'CC0' : `${esc(d.images.license)}, not CC0`}</strong>` : ''}</p>` : ''}
 		${media ? `<div class="media">${media}<small>hosted by ${esc(mediaHosts)}, not part of this library</small></div>` : ''}
-		${photos ? `<div class="photos">${photos}</div>` : ''}
+		${photos ? `<div class="photos${upright(d, path) ? ' equipment-photos' : ''}">${photos}</div>` : ''}
 		${d.model_3d_info?.license ? `<p class="credit">3D model: ${esc(d.model_3d_info.credit ?? '')} · <strong>${esc(d.model_3d_info.license)}${d.model_3d_info.license === 'CC0-1.0' ? '' : ', not CC0'}</strong></p>` : ''}
 		<table class="specs">
 			${row('Id', `<code>${esc(d.id)}</code>`)}
 			${row('Category', d.category && `<span class="badge primary">${esc(manifest.categories[d.category]?.label ?? d.category)}</span>${d.atlas_type ? ` &nbsp;Atlas type <code>${esc(d.atlas_type)}</code>` : ''}${d.source?.inferred?.includes('category') ? ' <span class="badge warning">guessed</span>' : ''}`)}
 			${row('Kind', d.kind && esc(d.kind.replace(/_/g, ' ')))}
 			${row('Part numbers', d.part_numbers?.map((x) => `<code>${esc(x)}</code>`).join(' '))}
-			${row('Rack units', d.u_height !== undefined ? `${d.u_height}U${d.full_depth ? ', full depth' : ''} · ${esc(d.form_factor ?? '')}` : '')}
+			${row('Rack units', d.category !== 'cooling_unit' && d.u_height !== undefined ? `${d.u_height}U${d.full_depth ? ', full depth' : ''} · ${esc(d.form_factor ?? '')}` : '')}
 			${row('Dimensions', d.dimensions && [d.dimensions.width_mm, d.dimensions.height_mm, d.dimensions.depth_mm].map((v) => v ?? '?').join(' × ') + ' mm')}
+			${row('Cooling', d.cooling && [
+				({ in_row: 'In-row', raised_floor: 'Raised-floor supply', room_air: 'Direct room air conditioning', outdoor_condensing: 'Outdoor condensing unit' })[d.cooling.delivery],
+				d.cooling.mount && `${esc(d.cooling.mount)} mounting`,
+				d.cooling.discharge && `${esc(d.cooling.discharge)} discharge`,
+				d.cooling.nominal_capacity_kw && `${d.cooling.nominal_capacity_kw} kW nominal`,
+				d.cooling.sensible_capacity_kw && `${d.cooling.sensible_capacity_kw} kW sensible`
+			].filter(Boolean).join(' · '))}
+			${row('Outdoor pairings', d.cooling?.outdoor_pairings?.map(({ outdoor_unit, nominal_kw, net_kw }) => {
+				const unit = manifest.devices.find((entry) => entry.id === outdoor_unit);
+				const name = unit ? `${mfrNames.get(unit.manufacturer)?.name ?? unit.manufacturer} ${unit.model}` : outdoor_unit;
+				return `${esc(name)} · ${nominal_kw} kW nominal${net_kw ? ` / ${net_kw} kW net` : ''}`;
+			}).join('<br>'))}
 			${row('Outer size', d.outer_width_mm && `${d.outer_width_mm} × ${d.outer_height_mm ?? '?'} × ${d.outer_depth_mm ?? '?'} mm`)}
 			${row('Weight', d.weight_kg && `${d.weight_kg} kg`)}
 			${row('Airflow', esc(d.airflow))}

@@ -43,7 +43,7 @@
     },
 
     "u_height": {
-      "description": "Rack units occupied. 0 for zero-U (side-mounted PDUs) and blades.",
+      "description": "Rack units occupied. Use 0 for equipment that does not occupy rack units, including in-row cooling units.",
       "type": "number",
       "minimum": 0,
       "maximum": 60,
@@ -85,6 +85,39 @@
     },
 
     "power": { "$ref": "#/$defs/power" },
+    "cooling": {
+      "description": "Configuration of a unit that cools the room or rack row.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delivery"],
+      "properties": {
+        "delivery": { "enum": ["in_row", "raised_floor", "room_air", "outdoor_condensing"] },
+        "mount": { "enum": ["floor", "wall", "ceiling"] },
+        "discharge": { "enum": ["front", "rear", "down"] },
+        "nominal_capacity_kw": {
+          "description": "Catalog-rated cooling output, separate from usable sensible capacity.",
+          "$ref": "#/$defs/positive"
+        },
+        "sensible_capacity_kw": {
+          "description": "Usable sensible cooling capacity for this exact configuration, when known.",
+          "$ref": "#/$defs/positive"
+        },
+        "outdoor_pairings": {
+          "description": "Rated capacities for the indoor unit paired with a specific outdoor unit.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["outdoor_unit", "nominal_kw"],
+            "properties": {
+              "outdoor_unit": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$" },
+              "nominal_kw": { "$ref": "#/$defs/positive" },
+              "net_kw": { "$ref": "#/$defs/positive" }
+            }
+          }
+        }
+      }
+    },
     "thermal": {
       "type": "object",
       "additionalProperties": false,
@@ -132,9 +165,9 @@
           "type": "boolean"
         },
         "layers": {
-          "description": "Toggleable parts, as glTF node names. Viewers hide 'top_cover' (and 'front_bezel') to show the interior, like vendor 3D viewers do.",
+          "description": "Toggleable parts, as glTF node names. Viewers hide 'top_cover' (and 'front_bezel') to show the interior, like vendor 3D viewers do, and 'doors' (rack and cabinet doors) while equipment is placed inside.",
           "type": "object",
-          "propertyNames": { "enum": ["top_cover", "front_bezel", "internal", "heatsinks", "air_shroud", "cables", "dimensions"] },
+          "propertyNames": { "enum": ["top_cover", "front_bezel", "doors", "internal", "heatsinks", "air_shroud", "cables", "dimensions"] },
           "additionalProperties": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
         },
         "views": {
@@ -256,7 +289,7 @@
         "network_switch", "router", "firewall", "load_balancer", "wireless_access_point", "network_controller",
         "sdn_controller", "network_tap", "optical_transport", "media_converter", "security_appliance",
         "kvm_switch", "kvm_extender", "console_server", "ipmi_controller",
-        "pdu", "ups", "ups_battery_pack", "ats", "power_meter", "environmental_monitor",
+        "pdu", "ups", "ups_battery_pack", "ats", "power_meter", "environmental_monitor", "cooling_unit",
         "patch_panel", "cable_management", "blank_panel", "shelf",
         "appliance", "other"
       ]
@@ -456,6 +489,12 @@
           "description": "Fields owned by the importer (dotted paths). Everything else is yours and survives re-imports.",
           "type": "array",
           "items": { "type": "string" }
+        },
+        "overrides": {
+          "description": "Upstream fields this library corrects (dotted paths, e.g. links.datasheet). Imports never change them and keep updating the other fields. Leave them out of upstream_fields and import_hash (npm run restamp).",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
         },
         "also_from": {
           "description": "Other sources that filled in missing fields.",

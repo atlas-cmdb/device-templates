@@ -65,6 +65,7 @@
             "right": { "type": "string" }
           }
         },
+        "thumbnail": { "description": "Catalog cover image, which can be a perspective photo.", "type": "string" },
         "verified": { "type": "boolean" },
         "search": { "description": "Lower-case haystack: manufacturer, model, part numbers, aliases.", "type": "string" }
       }
@@ -98,7 +99,20 @@
         "form_factor": { "type": "string" },
         "u_height": { "type": "integer" },
         "rack_width": { "type": "integer" },
-        "outer_depth_mm": { "type": "number" }
+        "outer_width_mm": { "type": "number" },
+        "outer_height_mm": { "type": "number" },
+        "outer_depth_mm": { "type": "number" },
+        "color": { "type": "string" },
+        "doors": {
+          "type": "object",
+          "properties": {
+            "front": { "type": "string" },
+            "rear": { "type": "string" },
+            "perforation_percent": { "type": "number" }
+          }
+        },
+        "model_3d": { "description": "glTF binary, relative to base_url.", "type": "string" },
+        "gallery": { "type": "integer" }
       }
     }
   }

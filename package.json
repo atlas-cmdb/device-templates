@@ -17,6 +17,8 @@
 		"build": "node scripts/build.mjs",
 		"new": "node scripts/new-device.mjs",
 		"images": "node scripts/optimize-images.mjs",
+		"models": "node scripts/generate-models.mjs",
+		"restamp": "node scripts/restamp.mjs",
 		"import:netbox": "node scripts/import-netbox.mjs",
 		"import:opendcim": "node scripts/import-opendcim.mjs",
 		"test": "node scripts/validate.mjs && node scripts/build.mjs --out dist"

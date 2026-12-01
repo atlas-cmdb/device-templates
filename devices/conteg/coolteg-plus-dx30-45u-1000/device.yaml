@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: conteg
+model: CoolTeg Plus DX30 (45U, 1000 mm)
+slug: coolteg-plus-dx30-45u-1000
+category: cooling_unit
+form_factor: other
+family: CoolTeg Plus DX
+description: 45U-height in-row direct-expansion indoor cabinet with a 1000 mm depth. Requires a matched outdoor
+  condensing unit. The cabinet occupies floor space beside the racks.
+aliases:
+  - AC-TDX
+u_height: 0
+dimensions:
+  width_mm: 300
+  height_mm: 2111
+  depth_mm: 1000
+weight_kg: 168
+color: "#282b2e"
+power:
+  typical_w: 850
+cooling:
+  delivery: in_row
+  mount: floor
+  outdoor_pairings:
+    - outdoor_unit: mitsubishi-electric/ac-puhz-zrp125y
+      nominal_kw: 12.1
+      net_kw: 11.9
+    - outdoor_unit: mitsubishi-electric/ac-puhz-zrp200y
+      nominal_kw: 19.7
+      net_kw: 18.8
+    - outdoor_unit: mitsubishi-electric/ac-puhz-zrp250y
+      nominal_kw: 22.8
+      net_kw: 21.9
+    - outdoor_unit: conteg/coolout-25
+      nominal_kw: 26
+      net_kw: 25.1
+images:
+  gallery:
+    - file: gallery-product.webp
+      caption: CoolTeg Plus DX30 manufacturer product view, shared across cabinet sizes
+  credit: CONTEG, CoolTeg Plus DX30 datasheet
+  license: LicenseRef-CONTEG-Copyright
+model_3d: model.glb
+model_3d_info:
+  method: generated
+  credit: Atlas device library generator (scripts/generate-models.mjs)
+links:
+  product_page: https://www.conteg.com/products/coolteg-plus-dx
+  datasheet: https://conteg.es/wp-content/uploads/2023/03/unidades-de-refrigeracion-con-evaporacion-directa-CoolTeg-Plus-DX_datasheet_CONTEG-20230301_ES.pdf
+  manual: https://www.conteg.com/userfiles/coolteg-plus-dx-datasheet-conteg-en-ac3cb874.pdf

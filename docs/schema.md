@@ -24,6 +24,7 @@ The authoritative definition is [`schema/device.schema.json`](../schema/device.s
 | `full_depth` | `true` if it blocks the rear of its units (servers); `false` for front-only (most switches, patch panels). |
 | `rack_width` | `19` (default), `10`, `21` (OCP), `23`. |
 | `dimensions` | `width_mm`, `height_mm`, `depth_mm` (body), `width_with_ears_mm`, `depth_with_handles_mm`. |
+| `cooling` | `delivery` (`in_row`, `raised_floor`, `room_air`, `outdoor_condensing`), optional `mount`, `discharge`, `nominal_capacity_kw` and `sensible_capacity_kw`. Use `u_height: 0` for equipment placed beside racks. Record rated combinations in `outdoor_pairings` with `outdoor_unit`, `nominal_kw` and optional `net_kw`. |
 | `weight_kg`, `weight_max_kg` | Typical and fully loaded weight. |
 | `airflow` | `front-to-rear`, `rear-to-front`, `left-to-right`, `right-to-left`, `side-to-rear`, `rear-to-side`, `bottom-to-top`, `top-to-bottom`, `passive`, `mixed`. |
 | `color` | `#rrggbb` chassis colour, used when no photo exists. |
@@ -76,12 +77,12 @@ model_3d: model.glb
 model_3d_info:
   method: scan               # scan | modelled | generated
   includes_interior: true
-  layers: { top_cover: [Lid], front_bezel: [Bezel] }   # glTF node names viewers can hide
+  layers: { top_cover: [Lid], front_bezel: [Bezel] }   # glTF node names viewers can hide (racks: doors: [Door_Front, Door_Rear])
   views: { interior: Cam_Interior, memory: Cam_DIMM }   # glTF camera nodes
   lod: model-lod1.glb
 ```
 
-See [photography.md](photography.md) and [3d-models.md](3d-models.md).
+Racks take the same `images`, `model_3d` and `model_3d_info`. `npm run models` writes generated models (`method: generated`) for the templates it knows. See [photography.md](photography.md) and [3d-models.md](3d-models.md).
 
 Vendor 3D/360° viewers, galleries and CAD downloads are **linked**, never stored:
 
@@ -120,6 +121,7 @@ verified: true
 | `inferred` | Fields guessed by an importer. Remove entries once you have checked them; re-imports won't add them back. |
 | `upstream_fields` | Fields the importer owns. Re-imports update only these; every other field is yours and is always kept. |
 | `import_hash` | Hash of the owned fields. If you edit one of them, the importer stops updating that file and keeps your version. Revert the edit and updates resume. |
+| `overrides` | Upstream fields this library corrects, e.g. `[links.datasheet]` when the upstream link is dead. Imports never change them and keep updating everything else. After adding one, run `npm run restamp -- <file>` to take it out of `upstream_fields` and `import_hash`. |
 | `also_from` | Other sources that filled in missing fields, e.g. `[opendcim]`. |
 
 ## Categories
@@ -144,6 +146,7 @@ verified: true
 | `sdn_controller` | sdn_controller | | `appliance` | server |
 | `network_tap` | network_tap | | `other` | – |
 | `optical_transport` | fiber_switch | | `security_appliance` | security_appliance |
+| `cooling_unit` | cooling_unit | | | |
 
 PDUs map to `pdu` when zero-U, `smart_pdu` when rack-mounted with a network interface, otherwise `rack_mount_pdu`.
 

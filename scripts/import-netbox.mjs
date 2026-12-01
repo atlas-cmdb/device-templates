@@ -5,7 +5,8 @@
 //   npm run import:netbox -- ../netbox-dtl [--all] [--no-images] [--only Dell,APC] [--dry-run]
 //
 // Safe to re-run: only the fields NetBox owns (source.upstream_fields) are updated, and only while
-// nobody has edited them. Fields added by people or other importers are always kept.
+// nobody has edited them. Fields added by people or other importers are always kept, and so are
+// fields a template lists in source.overrides (e.g. a dead upstream link replaced by a working one).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';

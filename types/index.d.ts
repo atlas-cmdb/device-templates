@@ -8,6 +8,7 @@ export type Category =
 	| 'sdn_controller' | 'network_tap' | 'optical_transport' | 'media_converter' | 'security_appliance'
 	| 'kvm_switch' | 'kvm_extender' | 'console_server' | 'ipmi_controller'
 	| 'pdu' | 'ups' | 'ups_battery_pack' | 'ats' | 'power_meter' | 'environmental_monitor'
+	| 'cooling_unit'
 	| 'patch_panel' | 'cable_management' | 'blank_panel' | 'shelf'
 	| 'appliance' | 'other';
 
@@ -34,6 +35,7 @@ export interface ManifestEntryBase {
 	part_numbers?: string[];
 	/** Image paths relative to `base_url`. */
 	images?: Partial<Record<ImageSide, string>>;
+	thumbnail?: string;
 	verified?: boolean;
 	/** Lower-case haystack of manufacturer, model, part numbers and aliases. */
 	search: string;
@@ -62,7 +64,19 @@ export interface ManifestDevice extends ManifestEntryBase {
 }
 
 export interface ManifestModule extends ManifestEntryBase { kind: ModuleKind; power_w?: number }
-export interface ManifestRack extends ManifestEntryBase { form_factor?: string; u_height: number; rack_width?: number; outer_depth_mm?: number }
+export interface ManifestRack extends ManifestEntryBase {
+	form_factor?: string;
+	u_height: number;
+	rack_width?: number;
+	outer_width_mm?: number;
+	outer_height_mm?: number;
+	outer_depth_mm?: number;
+	color?: string;
+	doors?: RackTemplate['doors'];
+	model_3d?: string;
+	/** Photos beyond front/rear. */
+	gallery?: number;
+}
 
 export interface Manifest {
 	format_version: 1;
@@ -105,8 +119,8 @@ export interface MediaLink { kind: '3d-viewer' | '360-view' | 'gallery' | 'cad' 
 export interface Model3dInfo {
 	method?: 'scan' | 'modelled' | 'generated';
 	includes_interior?: boolean;
-	/** Toggleable parts as glTF node names; hide top_cover to show the interior. */
-	layers?: Partial<Record<'top_cover' | 'front_bezel' | 'internal' | 'heatsinks' | 'air_shroud' | 'cables' | 'dimensions', string[]>>;
+	/** Toggleable parts as glTF node names; hide top_cover to show the interior, doors while placing equipment in a rack. */
+	layers?: Partial<Record<'top_cover' | 'front_bezel' | 'doors' | 'internal' | 'heatsinks' | 'air_shroud' | 'cables' | 'dimensions', string[]>>;
 	/** Camera bookmarks as glTF camera node names. */
 	views?: Partial<Record<'hero' | 'front' | 'rear' | 'top' | 'left' | 'right' | 'interior' | 'processor' | 'memory' | 'storage' | 'fans' | 'psu' | 'io', string>>;
 	lod?: string;
@@ -141,6 +155,8 @@ export interface Source {
 	imported_at?: string; import_hash?: string; inferred?: string[];
 	/** Fields owned by the importer; everything else survives re-imports. */
 	upstream_fields?: string[];
+	/** Upstream fields this library corrects; imports never change them. */
+	overrides?: string[];
 	also_from?: Source['origin'][];
 }
 
@@ -176,6 +192,14 @@ export interface DeviceTemplate extends ResolvedUrls {
 	airflow?: Airflow;
 	color?: string;
 	power?: Power;
+	cooling?: {
+		delivery: 'in_row' | 'raised_floor' | 'room_air' | 'outdoor_condensing';
+		mount?: 'floor' | 'wall' | 'ceiling';
+		discharge?: 'front' | 'rear' | 'down';
+		nominal_capacity_kw?: number;
+		sensible_capacity_kw?: number;
+		outdoor_pairings?: { outdoor_unit: string; nominal_kw: number; net_kw?: number }[];
+	};
 	thermal?: { max_btu_hr?: number; typical_btu_hr?: number; operating_temp_min_c?: number; operating_temp_max_c?: number; noise_dba?: number };
 	interfaces?: Interface[];
 	console_ports?: Port[];
@@ -219,5 +243,6 @@ export interface RackTemplate extends ResolvedUrls {
 	outer_width_mm?: number; outer_height_mm?: number; outer_depth_mm?: number; mounting_depth_mm?: number;
 	weight_kg?: number; max_load_kg?: number; color?: string;
 	doors?: { front?: string; rear?: string; perforation_percent?: number };
-	zero_u_channels?: number; images?: Images; links?: Links; comments?: string; verified?: boolean; source?: Source;
+	zero_u_channels?: number; images?: Images; model_3d?: string; model_3d_info?: Model3dInfo;
+	links?: Links; comments?: string; verified?: boolean; source?: Source;
 }

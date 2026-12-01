@@ -52,11 +52,13 @@ Sort photographed (`images`) and `verified` rows first; they give the best resul
 | `power.outlet_count` | `outlet_count` |
 | `image_urls.front` / `.rear` | `images.front` / `images.back` (copy into Atlas storage) |
 | `full_depth`, `airflow`, `dimensions.depth_mm` | depth and thermal hints for the 3D view |
+| Cooling-unit `dimensions.width_mm`, `depth_mm`, `height_mm` | Room footprint and height in metres. The unit is placed in the room. |
+| `cooling.delivery`, `mount`, `discharge`, `sensible_capacity_kw` | Cooling configuration and optional usable sensible capacity. |
 | `images.hotspots` | clickable regions (drive bays, PSUs, blade slots) |
 | `images.interior` | texture for the top face while the lid is "open" |
 | `model_3d_url` (+ `model_3d_lod_url`) | replace the procedural box in the 3D/VR view; hide `model_3d_info.layers.top_cover` to show the interior and fly to `model_3d_info.views.*` cameras |
 | `links.media[]` | "View in 3D on dell.com"-style buttons that open the vendor page; don't embed or proxy vendor media |
 
-Manifest rows carry `model_3d`, `gallery` (photo count) and `media` (e.g. `["3d-viewer"]`), so a picker can badge "3D" / "inside" without fetching every template.
+Manifest rows carry `model_3d`, `gallery` (photo count), `thumbnail` (gallery cover when no front or rear texture exists), and `media` (e.g. `["3d-viewer"]`). Gallery photographs can show a perspective view. `cooling.outdoor_pairings` records nominal and net ratings for specific indoor–outdoor combinations.
 
 Suggested flow in Atlas: when adding a DCIM asset, offer a "Pick from library" search backed by `manifest.json`. On selection, fetch the template, prefill the fields above, download the images into the asset's files, and remember `template_id` + `template_rev` so Atlas can offer updates later.

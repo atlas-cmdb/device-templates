@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: conteg
+model: CoolOut 25 (AC-ODX-25)
+slug: coolout-25
+category: cooling_unit
+form_factor: other
+family: CoolOut
+description: Three-phase outdoor condensing unit for CONTEG direct-expansion indoor units. The ordering suffix
+  identifies the installed options.
+aliases:
+  - AC-ODX-25
+  - AC-ODX-25-Xxxxxxx
+u_height: 0
+dimensions:
+  width_mm: 1400
+  height_mm: 1200
+  depth_mm: 450
+weight_kg: 130
+color: "#e4e6e5"
+power:
+  typical_w: 8200
+cooling:
+  delivery: outdoor_condensing
+  mount: floor
+  discharge: front
+  nominal_capacity_kw: 26
+thermal:
+  operating_temp_min_c: -20
+  operating_temp_max_c: 47
+  noise_dba: 50
+images:
+  gallery:
+    - file: gallery-product.webp
+      caption: CoolOut 25 front three-quarter view
+    - file: gallery-rear.webp
+      caption: CoolOut 25 rear three-quarter view
+  credit: CONTEG, CoolOut 25 product images
+  license: LicenseRef-CONTEG-Copyright
+model_3d: model.glb
+model_3d_info:
+  method: generated
+  credit: Atlas device library generator (scripts/generate-models.mjs)
+links:
+  product_page: https://www.conteg.com/products/coolout
+  datasheet: https://www.conteg.com/userfiles/coolout-datasheet-conteg-en-f2634f98.pdf

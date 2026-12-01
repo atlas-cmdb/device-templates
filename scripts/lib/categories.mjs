@@ -31,6 +31,7 @@ export const CATEGORIES = {
 	ats: { label: 'Automatic Transfer Switch', atlas: 'rack_mount_pdu' },
 	power_meter: { label: 'Power Meter', atlas: 'power_meter' },
 	environmental_monitor: { label: 'Environmental Monitor', atlas: 'environmental_monitor' },
+	cooling_unit: { label: 'Cooling Unit', atlas: 'cooling_unit' },
 	patch_panel: { label: 'Patch Panel', atlas: null },
 	cable_management: { label: 'Cable Management', atlas: null },
 	blank_panel: { label: 'Blank Panel', atlas: null },

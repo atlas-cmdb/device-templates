@@ -42,7 +42,7 @@ Our open equivalent uses **one glTF 2.0 `.glb`** and two metadata fields:
 | Vendor viewer | Our `.glb` + `model_3d_info` |
 |---|---|
 | Part chunks + XML scene tree | One `.glb` with **named nodes** (Draco or Meshopt compression welcome) |
-| Display layers (`Top_Cover_ON/OFF`…) | `layers: { top_cover: [Lid], front_bezel: [Bezel], heatsinks: [...] }` |
+| Display layers (`Top_Cover_ON/OFF`…) | `layers: { top_cover: [Lid], front_bezel: [Bezel], heatsinks: [...], doors: [...] }` |
 | Camera bookmarks | `views: { interior: Cam_Interior, memory: Cam_DIMM, ... }`: glTF camera nodes |
 | Low-res then high-res textures | Optional `lod: model-lod1.glb` for racks seen from afar; KTX2/WebP textures |
 | WebXR AR | Atlas' three.js scene supports WebXR; any `.glb` also works in `<model-viewer>` |
@@ -72,6 +72,7 @@ model_3d_info:
 
 - **Units:** metres. **Origin:** front-bottom-left corner of the chassis. **+Z:** towards the rear, **+Y:** up. The front face sits at z = 0, so Atlas can drop it into a rack unit without adjustment.
 - The **body** matches the template's `dimensions`. Rack ears are a separate node (`Ears`) so viewers can hide them.
+- **Racks** (`rack.yaml` takes the same `model_3d` / `model_3d_info`) are built at `outer_width_mm` × `outer_height_mm` × `outer_depth_mm` and model only the cabinet shell: frame, plinth, side panels, roof and doors. Leave the inside empty; Atlas draws the 19" rails, devices and PDUs itself. Put every door leaf in its own node (`Door_Front`, `Door_Rear`, or `Door_Rear_Left`/`Door_Rear_Right`) and list them in `layers.doors`, so viewers can hide the doors while equipment is placed.
 - Name nodes after the components in the template where possible (`PSU1`, `Slot_1`, `Fan_3`). Viewers can then link 3D parts to hotspots and ports.
 - Node names used in `layers`/`views` must not contain spaces or `. : / [ ]`: three.js rewrites such names on load (Blender's `Cube.001` becomes `Cube001`), so lookups by name would fail. The validator checks this.
 - **Closed from every side.** Atlas users orbit around devices and look up at them in VR, so the bottom, sides and rear must have outward-facing surfaces. A product-page viewer never shows the underside; models made for one often have a single-sided bottom pan that disappears from below. Fix the normals, or set the material to `doubleSided`.
@@ -83,7 +84,7 @@ model_3d_info:
 
 - **Scan it.** A phone LiDAR or photogrammetry app (Polycam, Scaniverse, RealityScan, or Meshroom on desktop) gives a textured mesh in minutes. Scan with the lid on, then again with the lid off, and split the lid into its own node in Blender.
 - **Model it.** Blender with the template dimensions; use the faceplate photos as textures. Low-poly with good textures beats high-poly without them.
-- **Generated.** Boxes from `dimensions`/`u_height` with the front/rear photos mapped on. Atlas already does this at runtime; a generator that writes these `.glb` files is planned.
+- **Generated.** `npm run models` runs [`scripts/generate-models.mjs`](../scripts/generate-models.mjs), which builds procedural models at each template's exact dimensions (cooling units, condensers and cabinets for now) and writes `model.glb` plus `model_3d_info.method: generated`. It is deterministic, so re-running it only changes files when the generator changes. Perforation, fins and grilles are tiny repeating textures, which keeps each file well under 300 KB. Generated models are our own work and CC0.
 
 Never trace or convert a vendor's 3D model or CAD file into a contribution. That is still their work.
 

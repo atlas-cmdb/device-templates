@@ -6,6 +6,8 @@
 //   - fields added by people or by other importers (verified, power.typical_w, hotspots, ...)
 //     survive every re-import, and do not stop upstream updates;
 //   - if someone edits an owned field, the importer stops touching that file and reports it.
+// Fields listed in source.overrides are curated here instead (e.g. a dead upstream link replaced
+// by a working one): the importer never owns, hashes or writes them, and keeps updating the rest.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { KINDS, ROOT, hashOf, readYaml, writeYaml } from './repo.mjs';
@@ -45,11 +47,15 @@ export function ownedPaths(data) {
 
 export const ownedHash = (data, paths) => hashOf(Object.fromEntries(paths.map((p) => [p, getPath(data, p) ?? null])));
 
-/** Recompute ownership after a script changes owned data itself (e.g. drops a broken image). */
+/**
+ * Recompute ownership after a script changes owned data itself (e.g. drops a broken image), or
+ * after a field is added to source.overrides.
+ */
 export function restamp(data) {
 	const src = data.source;
 	if (!src?.upstream_fields) return data;
-	src.upstream_fields = src.upstream_fields.filter((p) => getPath(data, p) !== undefined);
+	const overrides = new Set(src.overrides ?? []);
+	src.upstream_fields = src.upstream_fields.filter((p) => getPath(data, p) !== undefined && !overrides.has(p));
 	src.import_hash = ownedHash(data, src.upstream_fields);
 	return data;
 }
@@ -62,16 +68,17 @@ export function restamp(data) {
 export function upsertTemplate(kind, manufacturer, slug, incoming, { dryRun = false } = {}) {
 	const file = join(ROOT, KINDS[kind].dir, manufacturer, slug, KINDS[kind].file);
 	const origin = incoming.source.origin;
-	const paths = ownedPaths(incoming);
+	const current = existsSync(file) ? readYaml(file) : undefined;
+	const overrides = new Set(current?.source?.overrides ?? []);
+	const paths = ownedPaths(incoming).filter((p) => !overrides.has(p));
 	const newHash = ownedHash(incoming, paths);
 
-	if (!existsSync(file)) {
+	if (!current) {
 		incoming.source = { ...incoming.source, upstream_fields: paths, import_hash: newHash };
 		if (!dryRun) writeYaml(file, incoming, KINDS[kind].schema);
 		return { status: 'written', file, data: incoming };
 	}
 
-	const current = readYaml(file);
 	const src = current.source ?? {};
 	if (src.origin !== origin) return { status: 'foreign', file, data: current };
 
@@ -80,7 +87,7 @@ export function upsertTemplate(kind, manufacturer, slug, incoming, { dryRun = fa
 		// Files from before field-level ownership hashed the whole body.
 		const { source, ...body } = current;
 		if (src.import_hash !== hashOf(body)) return { status: 'kept', file, data: current };
-		oldPaths = ownedPaths(current);
+		oldPaths = ownedPaths(current).filter((p) => !overrides.has(p));
 	} else if (ownedHash(current, oldPaths) !== src.import_hash) {
 		return { status: 'kept', file, data: current };
 	}
@@ -96,11 +103,13 @@ export function upsertTemplate(kind, manufacturer, slug, incoming, { dryRun = fa
 		// Keep a person's review: once they removed a field from `inferred`, don't add it back.
 		inferred: src.inferred,
 		also_from: src.also_from,
+		overrides: src.overrides,
 		upstream_fields: paths,
 		import_hash: newHash
 	};
 	if (!merged.source.inferred?.length) delete merged.source.inferred;
 	if (!merged.source.also_from?.length) delete merged.source.also_from;
+	if (!merged.source.overrides?.length) delete merged.source.overrides;
 	if (!dryRun) writeYaml(file, merged, KINDS[kind].schema);
 	return { status: 'written', file, data: merged };
 }

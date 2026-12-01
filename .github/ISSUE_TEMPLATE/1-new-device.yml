@@ -64,6 +64,7 @@ body:
         - ats
         - power_meter
         - environmental_monitor
+        - cooling_unit
         - patch_panel
         - cable_management
         - blank_panel

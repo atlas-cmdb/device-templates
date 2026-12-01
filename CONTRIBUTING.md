@@ -41,7 +41,7 @@ Then open a pull request. CI validates it and a maintainer reviews it.
 - **Numbers come from datasheets or the device**. Put the datasheet in `links.datasheet`.
 - **Power**: `power.typical_w` / `max_w` are whole-device draw. Per-inlet ratings go on `power_ports[].maximum_draw_w`. PDUs and UPSes use `capacity_va` / `capacity_w` / `outlet_count`.
 - **Ports**: use NetBox type slugs (`1000base-t`, `10gbase-x-sfpp`, `25gbase-x-sfp28`, `100gbase-x-qsfp28`, `iec-60320-c14`…). Name ports as printed on the device (`Gi1/0/1`, `Ethernet1`, `PSU1`).
-- **Imported templates**: when you verify a guessed category, remove `category` from `source.inferred`. Adding fields (`verified`, `power.typical_w`, photos, hotspots…) never blocks the weekly NetBox sync. Correcting a field NetBox owns (listed in `source.upstream_fields`) makes the sync leave that file alone. Please also fix it upstream in NetBox if you can.
+- **Imported templates**: when you verify a guessed category, remove `category` from `source.inferred`. Adding fields (`verified`, `power.typical_w`, photos, hotspots…) never blocks the weekly NetBox sync. Correcting a field NetBox owns (listed in `source.upstream_fields`) makes the sync leave that file alone. To keep the sync running, also add the field to `source.overrides` and run `npm run restamp -- <file>`: the sync then never changes that field and keeps updating the rest. Please also fix it upstream in NetBox if you can.
 - Set `verified: true` only after checking the template against a datasheet **and** a photo or the device itself.
 
 ### Bulk: your openDCIM library

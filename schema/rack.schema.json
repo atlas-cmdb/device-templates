@@ -39,6 +39,7 @@
     "zero_u_channels": { "description": "Number of vertical side channels for zero-U PDUs.", "type": "integer", "minimum": 0 },
     "images": { "$ref": "device.schema.json#/$defs/images" },
     "model_3d": { "$ref": "device.schema.json#/properties/model_3d" },
+    "model_3d_info": { "$ref": "device.schema.json#/properties/model_3d_info" },
     "links": { "$ref": "device.schema.json#/properties/links" },
     "comments": { "type": "string" },
     "verified": { "type": "boolean" },

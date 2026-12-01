@@ -39,13 +39,13 @@ export function readYaml(file) {
 }
 
 /** Canonical key order so diffs stay readable regardless of who wrote the file. */
-const KEY_ORDER = [
+export const KEY_ORDER = [
 	'manufacturer', 'model', 'slug', 'name', 'kind', 'category', 'form_factor', 'family', 'description',
 	'part_numbers', 'aliases', 'website', 'support_url', 'parent', 'logo',
 	'u_height', 'starting_unit', 'desc_units', 'full_depth', 'rack_width', 'subdevice_role',
 	'dimensions', 'outer_width_mm', 'outer_height_mm', 'outer_depth_mm', 'mounting_depth_mm',
 	'weight_kg', 'weight_max_kg', 'max_load_kg', 'airflow', 'color', 'doors', 'zero_u_channels',
-	'power', 'thermal',
+	'power', 'cooling', 'thermal',
 	'interfaces', 'console_ports', 'console_server_ports', 'power_ports', 'power_outlets',
 	'front_ports', 'rear_ports', 'module_bays', 'device_bays', 'inventory_items',
 	'images', 'model_3d', 'model_3d_info', 'lifecycle', 'management', 'links', 'comments', 'verified', 'source'

@@ -1,0 +1,4 @@
+# yaml-language-server: $schema=../schema/manufacturer.schema.json
+slug: mitsubishi-electric
+name: Mitsubishi Electric
+website: https://www.mitsubishielectric.com/

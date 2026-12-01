@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: mitsubishi-electric
+model: AC-PUHZ-ZRP125Y
+slug: ac-puhz-zrp125y
+category: cooling_unit
+form_factor: other
+family: PUHZ-ZRP outdoor condensing units
+description: Three-phase R410A outdoor condensing unit listed by CONTEG as a CoolTeg Plus DX30 pairing.
+part_numbers:
+  - AC-PUHZ-ZRP125Y
+aliases:
+  - PUHZ-ZRP125Y
+u_height: 0
+dimensions:
+  width_mm: 1050
+  height_mm: 1338
+  depth_mm: 330
+weight_kg: 126
+color: "#d8dfe0"
+power:
+  typical_w: 3780
+cooling:
+  delivery: outdoor_condensing
+  mount: floor
+  discharge: front
+  nominal_capacity_kw: 12.5
+thermal:
+  operating_temp_min_c: -15
+  operating_temp_max_c: 46
+images:
+  gallery:
+    - file: gallery-product.webp
+      caption: Representative Mitsubishi Electric twin-fan PUHZ-ZRP cabinet from the CONTEG datasheet
+  credit: CONTEG, CoolTeg Plus DX Mitsubishi condensing-unit datasheet
+  license: LicenseRef-CONTEG-Copyright
+model_3d: model.glb
+model_3d_info:
+  method: generated
+  credit: Atlas device library generator (scripts/generate-models.mjs)
+links:
+  datasheet: https://conteg.es/wp-content/uploads/2023/03/unidades-de-refrigeracion-con-evaporacion-directa-CoolTeg-Plus-DX_datasheet_CONTEG-20230301_ES.pdf
+  manual: https://library.mitsubishielectric.co.uk/pdf/download_full/3346

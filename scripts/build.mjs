@@ -85,6 +85,9 @@ function summarise(kind, t, data) {
 		rev: hashOf({ data, fileHashes }).slice(0, 10),
 		part_numbers: data.part_numbers,
 		images: Object.keys(images).length ? images : undefined,
+		thumbnail: !images.front && !images.rear && data.images?.gallery?.[0]
+			? `${dir}/${data.images.gallery[0].file}`
+			: undefined,
 		verified: data.verified || undefined,
 		search: searchText(data, mfr)
 	};
@@ -121,7 +124,20 @@ function summarise(kind, t, data) {
 		});
 	}
 	if (kind === 'module') return compact({ ...base, kind: data.kind, power_w: data.power?.psu_rating_w });
-	return compact({ ...base, form_factor: data.form_factor, u_height: data.u_height, rack_width: data.rack_width, outer_depth_mm: data.outer_depth_mm });
+	// Racks carry their outer box, colour, doors and model so a 3D room can draw them from the manifest alone.
+	return compact({
+		...base,
+		form_factor: data.form_factor,
+		u_height: data.u_height,
+		rack_width: data.rack_width,
+		outer_width_mm: data.outer_width_mm,
+		outer_height_mm: data.outer_height_mm,
+		outer_depth_mm: data.outer_depth_mm,
+		color: data.color,
+		doors: data.doors,
+		model_3d: data.model_3d ? `${dir}/${data.model_3d}` : undefined,
+		gallery: count(data.images?.gallery)
+	});
 }
 
 /** Full JSON document: the YAML as-is plus resolved URLs, so consumers never parse YAML. */
@@ -183,7 +199,7 @@ const manifest = {
 		devices: collections.device.length,
 		modules: collections.module.length,
 		racks: collections.rack.length,
-		with_images: collections.device.filter((d) => d.images).length,
+		with_images: collections.device.filter((d) => d.images || d.thumbnail).length,
 		verified: collections.device.filter((d) => d.verified).length
 	},
 	categories: Object.fromEntries(
