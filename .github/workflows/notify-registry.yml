@@ -1,0 +1,32 @@
+name: Notify registry
+
+# The registry (atlas-cmdb/registry) serves the device library from the last commit the Build
+# workflow succeeded on. Its hourly sync often does not run (GitHub drops scheduled runs under
+# load), so a successful Build on main starts that sync straight away; the sync publishes the
+# library when this build is newer than the one served. The hourly schedule stays as a fallback.
+#
+# Needs REGISTRY_DISPATCH_TOKEN: a fine-grained token with Actions: read and write on
+# atlas-cmdb/registry only. Without it this workflow warns and the schedule picks the build up.
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the registry sync
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::REGISTRY_DISPATCH_TOKEN is not set: the registry picks up ${{ github.event.workflow_run.head_sha }} on its next scheduled sync."
+            exit 0
+          fi
+          gh workflow run sync.yml -R atlas-cmdb/registry
+          echo "Registry sync started for ${{ github.event.workflow_run.head_sha }}."
