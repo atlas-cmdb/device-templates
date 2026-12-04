@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: rittal
+model: DK 7030111
+slug: dk-7030111
+category: compute_blade
+form_factor: blade
+part_numbers:
+  - "4028177659490"
+u_height: 0
+full_depth: false
+subdevice_role: child
+weight_kg: 0.16
+airflow: passive
+console_ports:
+  - name: can1
+    label: CAN 1
+    description: 1st CAN BUS connection port
+    type: rj-45
+  - name: can2
+    label: CAN 2
+    description: 2nd CAN BUS connection port
+    type: rj-45
+links:
+  product_page: https://www.rittal.com/com-en/products/PG20231215ITI101/PG20240408ITI301/PG20240913ITI008/PRO23678?variantId=7030111
+  other:
+    - label: Documentation here
+      url: https://www.rittal.com/imf/none/3_5183/7030111_Instructions_EN/
+comments: |-
+  Dimensions (W x H x D): 80 mm x 30 mm x 40 mm.
+  Temperature range in Celsius: 0 ... 55.
+  Gross weight: 0.16 kg.
+  NOTE: DK CMC III Temperature/humidity sensor.
+  .
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Rittal/DK-7030111.yaml
+  upstream_commit: 7ecc3f75c7d9350b2c4ac654a440c9d13f38febb
+  imported_at: 2026-11-30
+  inferred:
+    - category
+  upstream_fields:
+    - airflow
+    - comments
+    - console_ports
+    - full_depth
+    - links.other
+    - links.product_page
+    - manufacturer
+    - model
+    - part_numbers
+    - slug
+    - subdevice_role
+    - u_height
+    - weight_kg
+  import_hash: 9e71c59ea50a5faf
