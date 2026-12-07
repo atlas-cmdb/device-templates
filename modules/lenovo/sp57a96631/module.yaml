@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: lenovo
+model: SP57A96631
+slug: sp57a96631
+kind: psu
+part_numbers:
+  - SP57A96631
+airflow: front-to-rear
+power:
+  psu_rating_w: 1100
+  input_voltage: 230V AC
+power_ports:
+  - name: "{module}"
+    type: iec-60320-c14
+    maximum_draw_w: 1100
+comments: ThinkSystem 1100W 230V/115V Platinum Hot-Swap Power Supply
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Lenovo/SP57A96631.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  inferred:
+    - kind
+  upstream_fields:
+    - airflow
+    - comments
+    - manufacturer
+    - model
+    - part_numbers
+    - power.input_voltage
+    - power.psu_rating_w
+    - power_ports
+    - slug
+  import_hash: efe66d8644acf086

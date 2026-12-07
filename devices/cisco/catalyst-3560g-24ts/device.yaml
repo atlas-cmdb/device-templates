@@ -11,9 +11,6 @@ full_depth: false
 power:
   psu_count: 1
 interfaces:
-  - name: GigabitEthernet0/0
-    type: 1000base-t
-    mgmt_only: true
   - name: GigabitEthernet0/1
     type: 1000base-t
   - name: GigabitEthernet0/2
@@ -82,8 +79,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: device-types/Cisco/WS-C3560G-24TS.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
   upstream_fields:
     - console_ports
     - full_depth
@@ -95,4 +92,4 @@ source:
     - power_ports
     - slug
     - u_height
-  import_hash: 6a6ded589a2e8d92
+  import_hash: 0313e5ff8bb430d2

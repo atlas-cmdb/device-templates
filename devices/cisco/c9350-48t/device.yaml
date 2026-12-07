@@ -118,7 +118,7 @@ console_ports:
   - name: con 0
     type: rj-45
   - name: usb
-    type: usb-mini-b
+    type: usb-c
 module_bays:
   - name: Network Module
     bay_position: "1"
@@ -141,8 +141,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: device-types/Cisco/C9350-48T.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
   upstream_fields:
     - airflow
     - console_ports
@@ -156,4 +156,4 @@ source:
     - slug
     - u_height
     - weight_kg
-  import_hash: 96273c1c364346c2
+  import_hash: 9b6eae625e070577

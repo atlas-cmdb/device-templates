@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: emacs
+model: M1S-3400V
+slug: m1s-3400v
+kind: other
+part_numbers:
+  - M1S-3400V
+weight_kg: 0.94
+power_ports:
+  - name: PSU {module}
+    type: iec-60320-c14
+    maximum_draw_w: 400
+comments: 400W AC Power Supply FRU
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Emacs/M1S-3400V.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  inferred:
+    - kind
+  upstream_fields:
+    - comments
+    - manufacturer
+    - model
+    - part_numbers
+    - power_ports
+    - slug
+    - weight_kg
+  import_hash: 5e46be61158055e6

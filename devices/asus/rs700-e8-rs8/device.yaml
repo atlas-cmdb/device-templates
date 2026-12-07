@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: asus
+model: RS700-E8-RS8
+slug: rs700-e8-rs8
+category: server
+form_factor: rack
+description: Intel Dual Socket 1U Server, Intel E5 v3, 8 x 2.5 SATA, DVD Drive, 24xDDR4
+u_height: 1
+full_depth: true
+weight_kg: 12.7
+airflow: front-to-rear
+power:
+  psu_count: 2
+interfaces:
+  - name: Gig-E 1
+    description: Intel I350-AM2 Gigabit
+    type: 1000base-t
+  - name: Gig-E 2
+    description: Intel I350-AM2 Gigabit
+    type: 1000base-t
+  - name: MGMT
+    type: 1000base-t
+    mgmt_only: true
+module_bays:
+  - name: PSU1
+    bay_position: "1"
+  - name: PSU2
+    bay_position: "2"
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/ASUS/RS700-E8-RS8.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  upstream_fields:
+    - airflow
+    - description
+    - full_depth
+    - interfaces
+    - manufacturer
+    - model
+    - module_bays
+    - power.psu_count
+    - slug
+    - u_height
+    - weight_kg
+  import_hash: b78e034e5a1f3163

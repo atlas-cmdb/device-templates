@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: apc
+model: SUA750RMI2U
+slug: sua750rmi2u
+category: ups
+form_factor: rack
+part_numbers:
+  - SUA750RMI2U
+u_height: 2
+full_depth: true
+weight_kg: 21.82
+airflow: front-to-rear
+power:
+  psu_count: 1
+  outlet_count: 4
+console_ports:
+  - name: Serial 1
+    type: rj-45
+  - name: Serial 2
+    type: de-9
+power_ports:
+  - name: Source
+    type: iec-60320-c14
+power_outlets:
+  - name: Outlet 1
+    type: iec-60320-c13
+    power_port: Source
+  - name: Outlet 2
+    type: iec-60320-c13
+    power_port: Source
+  - name: Outlet 3
+    type: iec-60320-c13
+    power_port: Source
+  - name: Outlet 4
+    type: iec-60320-c13
+    power_port: Source
+module_bays:
+  - name: SmartSlot
+    bay_position: SmartSlot
+comments: "APC Smart-UPS, Line Interactive, 750VA, Rackmount 2U, 230V, 4x IEC C13 outlets, SmartSlot, AVR, LED, Battery SKU: RBC22"
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/APC/SUA750RMI2U.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  upstream_fields:
+    - airflow
+    - comments
+    - console_ports
+    - full_depth
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - power.outlet_count
+    - power.psu_count
+    - power_outlets
+    - power_ports
+    - slug
+    - u_height
+    - weight_kg
+  import_hash: 225b7da4d6ad9463

@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: dell
+model: 04V8KDA00
+slug: 04v8kda00
+kind: psu
+part_numbers:
+  - 04V8KDA00
+power_ports:
+  - name: "{module}"
+    type: iec-60320-c14
+    maximum_draw_w: 750
+comments: Dell 750 Watt Redundant Power Supply
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Dell/04V8KDA00.yml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  inferred:
+    - kind
+  upstream_fields:
+    - comments
+    - manufacturer
+    - model
+    - part_numbers
+    - power_ports
+    - slug
+  import_hash: fe0be9a92163cb3e

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: supermicro
+model: Motherboard X9DBL-3F
+slug: motherboard-x9dbl-3f
+category: server
+form_factor: blade
+part_numbers:
+  - MBD-X9DBL-3F
+u_height: 0
+full_depth: true
+subdevice_role: child
+airflow: front-to-rear
+interfaces:
+  - name: BMC
+    type: 1000base-t
+    mgmt_only: true
+  - name: Gig-E 1
+    type: 1000base-t
+  - name: Gig-E 2
+    type: 1000base-t
+console_ports:
+  - name: COM1
+    type: de-9
+module_bays:
+  - name: PCI-E 1
+    description: PCIe 3.0 x16
+    bay_position: "1"
+  - name: PCI-E 2
+    description: PCIe 3.0 x8
+    bay_position: "2"
+  - name: PCI-E 3
+    description: PCIe 3.0 x8
+    bay_position: "3"
+  - name: PCI-E 4
+    description: PCIe 3.0 x8
+    bay_position: "4"
+links:
+  product_page: https://www.supermicro.com/products/archive/motherboard/x9dbl-3f
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Supermicro/MBD-X9DBL-3F.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  upstream_fields:
+    - airflow
+    - console_ports
+    - full_depth
+    - interfaces
+    - links.product_page
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - slug
+    - subdevice_role
+    - u_height
+  import_hash: 13599b3c13a64458
