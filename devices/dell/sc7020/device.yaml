@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: dell
+model: SC7020
+slug: sc7020
+category: storage_array
+form_factor: rack
+description: Dell SC7020 Storage System
+part_numbers:
+  - CT-SC7020
+u_height: 3
+full_depth: true
+subdevice_role: parent
+weight_kg: 35
+airflow: front-to-rear
+power:
+  psu_count: 2
+module_bays:
+  - name: PSU Slot 1
+    description: Slot for a power supply unit
+    bay_position: "1"
+  - name: PSU Slot 2
+    description: Slot for a power supply unit
+    bay_position: "2"
+device_bays:
+  - name: Device Bay 1
+    description: Device bay for a storage controller
+  - name: Device Bay 2
+    description: Device bay for a storage controller
+links:
+  manual: https://dl.dell.com/topicspdf/sc7020-om_en-us_en-us.pdf
+comments: See .
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Dell/SC7020.yaml
+  upstream_commit: 70897e5bc0d6c7f08beec301ea41e843116fcf18
+  imported_at: 2026-12-07
+  upstream_fields:
+    - airflow
+    - comments
+    - description
+    - device_bays
+    - full_depth
+    - links.manual
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - power.psu_count
+    - slug
+    - subdevice_role
+    - u_height
+    - weight_kg
+  import_hash: afd3ca2055aacbc1
