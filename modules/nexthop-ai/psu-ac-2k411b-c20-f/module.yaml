@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: nexthop-ai
+model: PSU-AC-2K411B-C20-F
+slug: psu-ac-2k411b-c20-f
+kind: psu
+part_numbers:
+  - PSU-AC-2K411B-C20-F
+power_ports:
+  - name: "{module}"
+    type: iec-60320-c20
+    maximum_draw_w: 2500
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Nexthop AI/PSU-AC-2K411B-C20-F.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - kind
+  upstream_fields:
+    - manufacturer
+    - model
+    - part_numbers
+    - power_ports
+    - slug
+  import_hash: 9c95238ffbeb693c

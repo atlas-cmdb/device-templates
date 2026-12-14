@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: hpe
+model: Virtual Connect FlexFabric-20/40 F8 Module for c-Class BladeSystem
+slug: virtual-connect-flexfabric-20-40-f8-module-for-c-class-bladesystem
+category: compute_blade
+form_factor: blade
+part_numbers:
+  - 691367-B21
+u_height: 0
+full_depth: false
+subdevice_role: child
+weight_kg: 2.05
+module_bays:
+  - name: Q1
+    bay_position: Q1
+  - name: Q2
+    bay_position: Q2
+  - name: Q3
+    bay_position: Q3
+  - name: Q4
+    bay_position: Q4
+  - name: X1
+    bay_position: X1
+  - name: X2
+    bay_position: X2
+  - name: X3
+    bay_position: X3
+  - name: X4
+    bay_position: X4
+  - name: X5
+    bay_position: X5
+  - name: X6
+    bay_position: X6
+  - name: X7
+    bay_position: X7
+  - name: X8
+    bay_position: X8
+links:
+  other:
+    - label: QuickSpecs
+      url: https://www.hpe.com/psnow/doc/c04312721
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/HPE/691367-B21.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - category
+  upstream_fields:
+    - full_depth
+    - links.other
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - slug
+    - subdevice_role
+    - u_height
+    - weight_kg
+  import_hash: 6ec5609ae74b7dc6
