@@ -9,201 +9,201 @@ part_numbers:
 u_height: 1
 full_depth: true
 interfaces:
-  - name: GigabitEthernet1/0/1
+  - name: GigabitEthernet{vc_position:1}/0/1
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/2
+  - name: GigabitEthernet{vc_position:1}/0/2
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/3
+  - name: GigabitEthernet{vc_position:1}/0/3
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/4
+  - name: GigabitEthernet{vc_position:1}/0/4
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/5
+  - name: GigabitEthernet{vc_position:1}/0/5
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/6
+  - name: GigabitEthernet{vc_position:1}/0/6
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/7
+  - name: GigabitEthernet{vc_position:1}/0/7
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/8
+  - name: GigabitEthernet{vc_position:1}/0/8
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/9
+  - name: GigabitEthernet{vc_position:1}/0/9
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/10
+  - name: GigabitEthernet{vc_position:1}/0/10
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/11
+  - name: GigabitEthernet{vc_position:1}/0/11
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/12
+  - name: GigabitEthernet{vc_position:1}/0/12
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/13
+  - name: GigabitEthernet{vc_position:1}/0/13
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/14
+  - name: GigabitEthernet{vc_position:1}/0/14
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/15
+  - name: GigabitEthernet{vc_position:1}/0/15
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/16
+  - name: GigabitEthernet{vc_position:1}/0/16
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/17
+  - name: GigabitEthernet{vc_position:1}/0/17
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/18
+  - name: GigabitEthernet{vc_position:1}/0/18
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/19
+  - name: GigabitEthernet{vc_position:1}/0/19
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/20
+  - name: GigabitEthernet{vc_position:1}/0/20
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/21
+  - name: GigabitEthernet{vc_position:1}/0/21
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/22
+  - name: GigabitEthernet{vc_position:1}/0/22
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/23
+  - name: GigabitEthernet{vc_position:1}/0/23
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/24
+  - name: GigabitEthernet{vc_position:1}/0/24
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/25
+  - name: GigabitEthernet{vc_position:1}/0/25
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/26
+  - name: GigabitEthernet{vc_position:1}/0/26
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/27
+  - name: GigabitEthernet{vc_position:1}/0/27
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/28
+  - name: GigabitEthernet{vc_position:1}/0/28
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/29
+  - name: GigabitEthernet{vc_position:1}/0/29
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/30
+  - name: GigabitEthernet{vc_position:1}/0/30
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/31
+  - name: GigabitEthernet{vc_position:1}/0/31
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/32
+  - name: GigabitEthernet{vc_position:1}/0/32
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/33
+  - name: GigabitEthernet{vc_position:1}/0/33
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/34
+  - name: GigabitEthernet{vc_position:1}/0/34
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/35
+  - name: GigabitEthernet{vc_position:1}/0/35
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/36
+  - name: GigabitEthernet{vc_position:1}/0/36
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/37
+  - name: GigabitEthernet{vc_position:1}/0/37
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/38
+  - name: GigabitEthernet{vc_position:1}/0/38
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/39
+  - name: GigabitEthernet{vc_position:1}/0/39
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/40
+  - name: GigabitEthernet{vc_position:1}/0/40
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/41
+  - name: GigabitEthernet{vc_position:1}/0/41
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/42
+  - name: GigabitEthernet{vc_position:1}/0/42
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/43
+  - name: GigabitEthernet{vc_position:1}/0/43
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/44
+  - name: GigabitEthernet{vc_position:1}/0/44
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/45
+  - name: GigabitEthernet{vc_position:1}/0/45
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/46
+  - name: GigabitEthernet{vc_position:1}/0/46
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/47
+  - name: GigabitEthernet{vc_position:1}/0/47
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: GigabitEthernet1/0/48
+  - name: GigabitEthernet{vc_position:1}/0/48
     type: 1000base-t
     poe_mode: pse
     poe_type: type2-ieee802.3at
-  - name: StackPort1/1
+  - name: StackPort{vc_position:1}/1
     type: cisco-stackwise
-  - name: StackPort1/2
+  - name: StackPort{vc_position:1}/2
     type: cisco-stackwise
   - name: GigabitEthernet0/0
     type: 1000base-t
@@ -233,8 +233,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: device-types/Cisco/C9300-48P-E.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
   upstream_fields:
     - console_ports
     - full_depth
@@ -246,4 +246,4 @@ source:
     - part_numbers
     - slug
     - u_height
-  import_hash: 622ece59cd2ce5f9
+  import_hash: 1fb16b3476a137f1

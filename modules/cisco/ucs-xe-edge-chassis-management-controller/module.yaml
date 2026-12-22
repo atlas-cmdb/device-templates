@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: cisco
+model: UCS XE Edge Chassis Management Controller
+slug: ucs-xe-edge-chassis-management-controller
+kind: management
+part_numbers:
+  - UCSXE-ECMC-G1
+interfaces:
+  - name: eCMC{module} Mgmt
+    type: 10gbase-t
+    mgmt_only: true
+  - name: eCMC{module} Uplink 1
+    type: 25gbase-x-sfp28
+  - name: eCMC{module} Uplink 2
+    type: 25gbase-x-sfp28
+  - name: eCMC{module} Slot 1
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 2
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 3
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 4
+    type: 25gbase-kr
+  - name: eCMC{module} Slot 5
+    type: 25gbase-kr
+console_ports:
+  - name: eCMC{module} Console
+    type: usb-c
+comments: "eCMC for the UCS XE9305. Embedded 25 Gbps switch (300 Gbps switching bandwidth). Front panel: 1x 1/10G RJ45 management (chassis mgmt and KVM), 2x 1/10/25G SFP uplinks, USB-C serial console, USB-C for local file transfer / external storage. Rear: 5x 25G mid-plane ports, one to each node slot. Max draw 20 W."
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Cisco/UCSXE-ECMC-G1.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - kind
+  upstream_fields:
+    - comments
+    - console_ports
+    - interfaces
+    - manufacturer
+    - model
+    - part_numbers
+    - slug
+  import_hash: c4747290143dfded

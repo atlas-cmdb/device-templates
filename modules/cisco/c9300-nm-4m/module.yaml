@@ -6,13 +6,13 @@ kind: line_card
 part_numbers:
   - C9300-NM-4M
 interfaces:
-  - name: TenGigabitEthernet1/{module}/1
+  - name: TenGigabitEthernet{vc_position:1}/{module}/1
     type: 10gbase-t
-  - name: TenGigabitEthernet1/{module}/2
+  - name: TenGigabitEthernet{vc_position:1}/{module}/2
     type: 10gbase-t
-  - name: TenGigabitEthernet1/{module}/3
+  - name: TenGigabitEthernet{vc_position:1}/{module}/3
     type: 10gbase-t
-  - name: TenGigabitEthernet1/{module}/4
+  - name: TenGigabitEthernet{vc_position:1}/{module}/4
     type: 10gbase-t
 links:
   datasheet: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html
@@ -21,8 +21,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: module-types/Cisco/C9300-NM-4M.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
   inferred:
     - kind
   upstream_fields:
@@ -32,4 +32,4 @@ source:
     - model
     - part_numbers
     - slug
-  import_hash: 0519e33e4681ee21
+  import_hash: 3728ea79c906da74

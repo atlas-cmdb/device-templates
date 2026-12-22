@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=../../../schema/module.schema.json
+manufacturer: cisco
+model: UCS XE9305 2400W DC Power Supply
+slug: ucs-xe9305-2400w-dc-power-supply
+kind: psu
+part_numbers:
+  - UCSXE-PSU-2400WDC
+power_ports:
+  - name: PSU{module}
+    type: dc-terminal
+    maximum_draw_w: 2700
+comments: 2400 W DC PSU for UCS XE9305. Input -48 to -72 VDC, max input 2700 VA at -48 VDC.
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: module-types/Cisco/UCSXE-PSU-2400WDC.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - kind
+  upstream_fields:
+    - comments
+    - manufacturer
+    - model
+    - part_numbers
+    - power_ports
+    - slug
+  import_hash: 42db745b25fdcd80

@@ -6,9 +6,9 @@ kind: other
 part_numbers:
   - C3850-NM-2-40G
 interfaces:
-  - name: FortyGigabitEthernet1/{module}/1
+  - name: FortyGigabitEthernet{vc_position:1}/{module}/1
     type: 40gbase-x-qsfpp
-  - name: FortyGigabitEthernet1/{module}/2
+  - name: FortyGigabitEthernet{vc_position:1}/{module}/2
     type: 40gbase-x-qsfpp
 links:
   datasheet: https://www.cisco.com/c/en_in/products/collateral/switches/catalyst-3850-series-switches/datasheet_c78-720918.html
@@ -17,8 +17,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: module-types/Cisco/C3850-NM-2-40G.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
   inferred:
     - kind
   upstream_fields:
@@ -28,4 +28,4 @@ source:
     - model
     - part_numbers
     - slug
-  import_hash: c314b09a482def2d
+  import_hash: 9cec527bbd087757

@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: cisco
+model: UCS XE130c M8 32
+slug: ucs-xe130c-m8-32
+category: compute_blade
+form_factor: blade
+part_numbers:
+  - UCSXE-130C-M8-32
+u_height: 0
+full_depth: false
+subdevice_role: child
+interfaces:
+  - name: Uplink eCMC1
+    type: 25gbase-kr
+  - name: Uplink eCMC2
+    type: 25gbase-kr
+  - name: Host 1
+    type: 10gbase-t
+  - name: Host 2
+    type: 10gbase-t
+module_bays:
+  - name: Drive 1
+    bay_position: "1"
+  - name: Drive 2
+    bay_position: "2"
+  - name: Drive 3
+    bay_position: "3"
+  - name: Drive 4
+    bay_position: "4"
+  - name: M.2 1
+    bay_position: "1"
+  - name: M.2 2
+    bay_position: "2"
+  - name: PCIe GPU
+    bay_position: "1"
+  - name: PCIe Peripheral
+    bay_position: "2"
+links:
+  datasheet: https://www.cisco.com/site/us/en/products/collateral/computing/unified-edge/ucs-xe130c-m8-compute-node-ds.html
+comments: "Cisco Unified Edge compute node for the UCS XE9305 chassis. 1RU, half-width sled, takes one chassis slot. One Intel Xeon 6 SoC (P-cores), 32 cores at 2.0 GHz. 8 DIMM slots, DDR5-6400 RDIMM, up to 768 GB. 2x internal M.2 boot SSD (RAID 1). Front: up to 4x E3.S NVMe (Storage-Optimized) or 3x E3.S plus 1 PCIe Gen5 HHHL peripheral slot (IO-Optimized), 1x PCIe Gen5 HHHL GPU slot (75 W), KVM connector, USB-C. Rear: 2x 25G mid-plane links, one to each eCMC. Powered and cooled by the chassis, max 425 W. Managed through Cisco Intersight (IMM); no dedicated BMC port. Data sheet:"
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Cisco/UCSXE-130C-M8-32.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - category
+  upstream_fields:
+    - comments
+    - full_depth
+    - interfaces
+    - links.datasheet
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - slug
+    - subdevice_role
+    - u_height
+  import_hash: 78dd18d55829b4ff

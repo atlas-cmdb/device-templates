@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/device.schema.json
+manufacturer: cisco
+model: UCS XE9305
+slug: ucs-xe9305
+category: blade_chassis
+form_factor: rack
+part_numbers:
+  - UCSXE-9305-U
+u_height: 3
+full_depth: false
+subdevice_role: parent
+weight_kg: 17.21
+airflow: front-to-rear
+power:
+  psu_count: 2
+module_bays:
+  - name: eCMC 1
+    bay_position: "1"
+  - name: eCMC 2
+    bay_position: "2"
+  - name: PSU 1
+    bay_position: "1"
+  - name: PSU 2
+    bay_position: "2"
+  - name: Fan 1
+    bay_position: "1"
+  - name: Fan 2
+    bay_position: "2"
+  - name: Fan 3
+    bay_position: "3"
+  - name: Fan 4
+    bay_position: "4"
+  - name: Fan 5
+    bay_position: "5"
+device_bays:
+  - name: Slot 1
+  - name: Slot 2
+  - name: Slot 3
+  - name: Slot 4
+  - name: Slot 5
+links:
+  datasheet: https://www.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/ucs-xe9305-m8-chassis-spec-sheet.pdf
+comments: "Cisco Unified Edge chassis. 3RU, 17.32 in wide, 18 in deep (23 in with bezel). Five front-facing half-width node slots (XE130c M8 = 1 slot, XE150c M8 = 2 slots, C8255-G2-UCSXE Secure Router Node = 1 slot, max 2 per chassis). Two eCMC (UCSXE-ECMC-G1), two PSUs (N+N), five 80 mm rear fans (4+1). Weight is chassis with 5 fans, 2 PSUs and 2 eCMCs; fully populated is approx. 37.3 kg. Spec sheet:"
+source:
+  origin: netbox-devicetype-library
+  url: https://github.com/netbox-community/devicetype-library
+  license: CC0-1.0
+  upstream_path: device-types/Cisco/UCS-XE9305.yaml
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
+  inferred:
+    - category
+  upstream_fields:
+    - airflow
+    - comments
+    - device_bays
+    - full_depth
+    - links.datasheet
+    - manufacturer
+    - model
+    - module_bays
+    - part_numbers
+    - power.psu_count
+    - slug
+    - subdevice_role
+    - u_height
+    - weight_kg
+  import_hash: f67bf7753a56aa14

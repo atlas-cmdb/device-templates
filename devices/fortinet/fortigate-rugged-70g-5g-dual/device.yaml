@@ -29,6 +29,8 @@ interfaces:
     type: 1000base-x-sfp
   - name: sfp2
     type: 1000base-x-sfp
+  - name: wwan
+    type: 5g
 console_ports:
   - name: COM1
     type: rj-45
@@ -50,8 +52,8 @@ source:
   url: https://github.com/netbox-community/devicetype-library
   license: CC0-1.0
   upstream_path: device-types/Fortinet/FGR-70G-5G-Dual.yaml
-  upstream_commit: 01a523e1b188681c83af76a6795abf4875d71401
-  imported_at: 2026-11-24
+  upstream_commit: def6dab165c22de37c9235d9eceedc8a75aa330f
+  imported_at: 2026-12-14
   upstream_fields:
     - airflow
     - console_ports
@@ -66,4 +68,4 @@ source:
     - slug
     - u_height
     - weight_kg
-  import_hash: 485d2e62c33b2491
+  import_hash: 7c93ee54da73b820
